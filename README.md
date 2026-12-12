@@ -13,4 +13,4 @@
 
 ## GitHub Pages
 
-`main` ブランチへの push または Actions の手動実行で、GitHub Pagesへ自動デプロイします。リポジトリの Settings → Pages で、公開元を **GitHub Actions** に設定してください。
+GitHub Pages は `main` ブランチのルートから公開されており、push すると自動で更新されます。GitHub Actions のデプロイワークフローも利用できます。
