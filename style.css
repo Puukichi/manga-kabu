@@ -1,0 +1,758 @@
+:root {
+  color-scheme: light;
+  --ink: #25231f;
+  --muted: #817d74;
+  --paper: #f5f0e7;
+  --card: #fffdf8;
+  --line: #e7e0d4;
+  --orange: #e8673d;
+  --orange-dark: #c94d28;
+  --green: #318464;
+  --red: #d65b50;
+  --shadow: 0 7px 24px rgb(68 52 28 / 6%);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 9% 1%, rgb(255 255 255 / 75%), transparent 28rem),
+    var(--paper);
+  color: var(--ink);
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.app {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding-bottom: max(36px, env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(61 53 39 / 10%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  font-size: 19px;
+  transform: rotate(-4deg);
+}
+
+.edition,
+.eyebrow,
+.week-badge span,
+.market-note {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.1em;
+}
+
+.edition {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 242px;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 38px 30px 42px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--orange-dark);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.hero h1 {
+  margin-bottom: 12px;
+  font-size: clamp(30px, 6vw, 43px);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 1.32;
+}
+
+.hero-description {
+  margin-bottom: 0;
+  color: #716b60;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.hero-doodle {
+  position: relative;
+  width: 200px;
+  height: 165px;
+  flex: 0 0 200px;
+  margin-right: 34px;
+  transform: rotate(-7deg);
+}
+
+.doodle-book {
+  position: absolute;
+  top: 21px;
+  left: 44px;
+  display: grid;
+  width: 105px;
+  height: 130px;
+  align-content: center;
+  justify-items: center;
+  border: 3px solid var(--ink);
+  border-radius: 7px 13px 10px 6px;
+  background: #f5a156;
+  box-shadow: 8px 8px 0 #34302b;
+  color: #34302b;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  transform: rotate(12deg);
+}
+
+.doodle-book::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 2px;
+  background: rgb(37 35 31 / 25%);
+  content: "";
+}
+
+.doodle-book b {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 42px;
+}
+
+.doodle-star,
+.doodle-spark {
+  position: absolute;
+  z-index: 2;
+  color: var(--orange);
+}
+
+.doodle-star {
+  top: 1px;
+  right: 24px;
+  font-size: 38px;
+}
+
+.doodle-spark {
+  bottom: 2px;
+  left: 11px;
+  font-size: 27px;
+}
+
+.portfolio {
+  margin-top: 24px;
+  padding: 23px 26px 20px;
+  border: 1px solid #e8dfd1;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.portfolio-heading,
+.section-heading,
+.portfolio-bottom,
+.quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.portfolio-heading,
+.section-heading {
+  justify-content: space-between;
+}
+
+.portfolio-heading h2,
+.section-heading h2,
+.news-panel h2 {
+  margin-bottom: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.portfolio-heading .eyebrow,
+.news-panel .eyebrow {
+  margin-bottom: 3px;
+  font-size: 9px;
+}
+
+.week-badge {
+  display: flex;
+  min-width: 68px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #f5eee2;
+}
+
+.week-badge span {
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.week-badge strong {
+  color: var(--orange-dark);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 17px;
+}
+
+.portfolio-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 20px;
+  padding: 15px 0 17px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  display: grid;
+  gap: 5px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat strong {
+  font-family: "SFMono-Regular", Consolas, "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: clamp(15px, 3vw, 19px);
+  font-weight: 500;
+}
+
+.portfolio-bottom {
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.quantity-control {
+  gap: 9px;
+}
+
+.quantity-label {
+  margin-right: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.quantity-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 19px;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.quantity-button:hover,
+.quantity-button:focus-visible {
+  border-color: var(--orange);
+  background: #fff6f1;
+}
+
+#quantity {
+  min-width: 36px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.next-week-button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fffdf8;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.next-week-button span {
+  margin-left: 9px;
+  color: #f3a277;
+}
+
+.next-week-button:hover,
+.next-week-button:focus-visible {
+  background: #403a32;
+}
+
+.next-week-button:active,
+.trade-button:active,
+.quantity-button:active {
+  transform: scale(0.97);
+}
+
+.market-section {
+  margin-top: 37px;
+}
+
+.section-heading {
+  margin: 0 2px 14px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 3px;
+}
+
+.market-note {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.market-list {
+  display: grid;
+  gap: 11px;
+}
+
+.stock-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 105px 125px 158px;
+  align-items: center;
+  gap: 16px;
+  min-height: 121px;
+  padding: 17px 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 3px 12px rgb(68 52 28 / 3%);
+}
+
+.stock-info {
+  min-width: 0;
+}
+
+.stock-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.stock-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.genre-tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f4ede2;
+  color: #776e5f;
+  font-size: 9px;
+}
+
+.stock-description {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.holding {
+  display: inline-block;
+  margin-top: 7px;
+  color: #635e54;
+  font-size: 10px;
+}
+
+.stock-chart {
+  width: 100%;
+  height: 43px;
+  overflow: visible;
+}
+
+.stock-chart polyline {
+  fill: none;
+  stroke: var(--chart-color);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.stock-chart circle {
+  fill: var(--chart-color);
+}
+
+.stock-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.stock-price strong {
+  font-family: "SFMono-Regular", Consolas, "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.stock-price span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.stock-change {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  text-align: right;
+}
+
+.stock-change.up {
+  color: var(--green);
+}
+
+.stock-change.down {
+  color: var(--red);
+}
+
+.trade-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.trade-button {
+  min-width: 73px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 120ms ease, transform 120ms ease, opacity 120ms ease;
+}
+
+.buy-button {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+}
+
+.buy-button:hover,
+.buy-button:focus-visible {
+  border-color: var(--orange-dark);
+  background: var(--orange-dark);
+}
+
+.sell-button {
+  border-color: #ded8ce;
+  background: transparent;
+}
+
+.sell-button:hover,
+.sell-button:focus-visible {
+  background: #f4eee5;
+}
+
+.trade-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.news-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 23px;
+  padding: 17px 19px;
+  border: 1px dashed #d9cdbb;
+  border-radius: 13px;
+  background: rgb(255 253 248 / 55%);
+}
+
+.news-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fae7da;
+  color: var(--orange-dark);
+  font-weight: 900;
+}
+
+.news-panel h2 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.news-panel p:last-child {
+  margin-bottom: 0;
+  color: #716b60;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 23px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.footer p {
+  margin-bottom: 0;
+}
+
+.reset-button {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e8673d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .app {
+    width: min(100% - 28px, 560px);
+  }
+
+  .hero {
+    min-height: 220px;
+    padding: 34px 11px 33px;
+  }
+
+  .hero-doodle {
+    width: 145px;
+    height: 140px;
+    flex-basis: 145px;
+    margin-right: 0;
+    transform: scale(0.83) rotate(-7deg);
+    transform-origin: center right;
+  }
+
+  .portfolio {
+    padding: 19px 16px 16px;
+  }
+
+  .stat {
+    padding-left: 11px;
+  }
+
+  .stock-card {
+    grid-template-columns: minmax(0, 1fr) 105px;
+    gap: 7px 12px;
+    padding: 15px;
+  }
+
+  .stock-info {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .stock-graph {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .stock-quote {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .trade-actions {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .trade-button {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .app {
+    width: min(100% - 24px, 380px);
+  }
+
+  .topbar {
+    height: 62px;
+  }
+
+  .edition {
+    font-size: 8px;
+  }
+
+  .hero {
+    min-height: 202px;
+    padding-right: 0;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+  }
+
+  .hero-description {
+    font-size: 11px;
+  }
+
+  .hero-doodle {
+    width: 114px;
+    flex-basis: 114px;
+    margin-right: -6px;
+    transform: scale(0.7) rotate(-7deg);
+  }
+
+  .portfolio-stats {
+    margin-top: 15px;
+    padding: 12px 0;
+  }
+
+  .stat span {
+    font-size: 10px;
+  }
+
+  .stat strong {
+    font-size: 14px;
+  }
+
+  .portfolio-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .quantity-control {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .quantity-label {
+    margin-right: auto;
+  }
+
+  .next-week-button {
+    width: 100%;
+  }
+
+  .stock-card {
+    grid-template-columns: minmax(0, 1fr) 93px;
+    gap: 8px;
+    padding: 13px 11px;
+  }
+
+  .stock-title {
+    font-size: 14px;
+  }
+
+  .genre-tag {
+    font-size: 8px;
+  }
+
+  .stock-description {
+    max-width: 210px;
+    font-size: 9px;
+  }
+
+  .stock-price strong {
+    font-size: 15px;
+  }
+
+  .trade-actions {
+    gap: 5px;
+  }
+
+  .trade-button {
+    min-width: 42px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
