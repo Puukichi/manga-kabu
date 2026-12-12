@@ -13,4 +13,4 @@
 
 ## GitHub Pages
 
-GitHub Pages は `main` ブランチのルートから公開されており、push すると自動で更新されます。GitHub Actions のデプロイワークフローも利用できます。
+GitHub Pages は `main` ブランチのルートから公開されており、push すると自動で更新されます。
